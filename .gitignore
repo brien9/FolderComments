@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+*.pdb
+*.log
+.env
+.env.*
+!.env.example
+.handoff/
+REVIEW_BUNDLE_*.md
+docs/promo/

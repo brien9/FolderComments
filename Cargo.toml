@@ -1,0 +1,47 @@
+[package]
+name = "folder_comments"
+version = "1.0.0"
+edition = "2024"
+authors = ["brien9"]
+license = "MIT"
+repository = "https://github.com/brien9/FolderComments"
+description = "极简原生 Rust Windows 11 文件夹备注工具：支持 Win11 一级右键菜单与保存后自动显示备注列"
+
+[[bin]]
+name = "FolderComments"
+path = "src/main.rs"
+
+[dependencies]
+windows-core = "0.61.2"
+
+[dependencies.windows]
+version = "0.61.3"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
